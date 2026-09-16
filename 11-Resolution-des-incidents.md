@@ -1,4 +1,4 @@
-# 11 — Résolution des incidents
+# 11 - Résolution des incidents
 
 ## HTTP 404 sur un job GLPI High-Level
 

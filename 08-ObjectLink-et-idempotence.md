@@ -1,4 +1,4 @@
-# 08 — ObjectLink et idempotence
+# 08 - ObjectLink et idempotence
 
 ## Pourquoi ObjectLink existe
 

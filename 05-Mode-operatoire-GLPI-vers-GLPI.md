@@ -1,4 +1,4 @@
-# 05 — Mode opératoire GLPI → GLPI
+# 05 - Mode opératoire GLPI → GLPI
 
 ## Objectif
 
@@ -50,10 +50,10 @@ Placer une capture anonymisée dans :
 images/glpi-hl/01-connection-glpi-hl.png
 ```
 
-Puis insérer dans cette page :
+Cette capture n'est pas encore disponible dans le package. Une fois ajoutée, utiliser la syntaxe suivante :
 
-```markdown
-![Connexion GLPI High-Level](images/glpi-hl/01-connection-glpi-hl.png)
+```text
+[[/images/glpi-hl/01-connection-glpi-hl.png|Connexion GLPI High-Level]]
 ```
 
 ## Création des jobs

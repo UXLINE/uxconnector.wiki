@@ -1,8 +1,8 @@
-# UXConnector — Wiki d'utilisation et d'exploitation
+# UXConnector - Wiki d'utilisation et d'exploitation
 
 **Version de référence : 2.17.1**  
 **Auteur : Alexandre THEBAUD - HELPLINE by EVERIENCE**  
-**Compatibilité : GLPI >= 11.0.0 et < 12.0.0 — PHP >= 8.2**
+**Compatibilité : GLPI >= 11.0.0 et < 12.0.0 - PHP >= 8.2**
 
 UXConnector est un plugin GLPI 11 fournissant un moteur générique de **connexion, synchronisation, migration et consolidation** entre GLPI et des systèmes tiers.
 

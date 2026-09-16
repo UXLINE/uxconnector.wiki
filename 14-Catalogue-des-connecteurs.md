@@ -1,4 +1,4 @@
-# 14 — Catalogue des connecteurs
+# 14 - Catalogue des connecteurs
 
 ## État du catalogue 2.17.1
 
@@ -18,11 +18,11 @@
 > [!WARNING]
 > La présence d'un connecteur dans le catalogue ne signifie pas que tous les tenants, schémas ou variantes d'API ont été qualifiés. Toujours effectuer une recette sur l'environnement cible.
 
-## GLPI High-Level — jobs 2.17.1
+## GLPI High-Level - jobs 2.17.1
 
 Les jobs de parc utilisent `asset_identity` et une pagination `count_offset` avec paramètre `start`.
 
-## Zendesk — jobs principaux
+## Zendesk - jobs principaux
 
 - Users → GLPI Users ;
 - Groups → GLPI Groups ;

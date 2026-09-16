@@ -1,4 +1,4 @@
-# 01 — Présentation
+# 01 - Présentation
 
 ## Objectif
 

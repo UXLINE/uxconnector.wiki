@@ -1,4 +1,4 @@
-# 02 — Architecture et principes
+# 02 - Architecture et principes
 
 ## Architecture logique
 

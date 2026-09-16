@@ -1,4 +1,4 @@
-# 06 — Mode opératoire Zendesk → GLPI
+# 06 - Mode opératoire Zendesk → GLPI
 
 ## Objectif
 
@@ -8,7 +8,7 @@ Migrer un périmètre Zendesk vers GLPI en conservant les référentiels utiles,
 
 Créer un client OAuth dans le centre d'administration Zendesk avec le scope minimal nécessaire à la lecture.
 
-![Création du client OAuth Zendesk — secret masqué](images/zendesk/01-zendesk-oauth-secret-redacted.png)
+[[/images/zendesk/01-zendesk-oauth-secret-redacted.png|Création du client OAuth Zendesk - secret masqué]]
 
 > [!CAUTION]
 > Le secret ne doit apparaître dans aucune capture, aucun fichier Git, aucun ticket de support ni aucune page du Wiki. Si un secret a été exposé dans une capture, le révoquer et en générer un nouveau.
@@ -26,11 +26,11 @@ Token URL       : /oauth/tokens
 Scope           : read
 ```
 
-![Connexion Zendesk dans UXConnector](images/zendesk/02-uxconnector-zendesk-connection.png)
+[[/images/zendesk/02-uxconnector-zendesk-connection.png|Connexion Zendesk dans UXConnector]]
 
 Renseigner ensuite Token URL, Client ID et Client secret dans le bloc OAuth2 prévu à cet effet.
 
-![Champs OAuth2 Client Credentials](images/zendesk/03-uxconnector-oauth2-client-credentials.png)
+[[/images/zendesk/03-uxconnector-oauth2-client-credentials.png|Champs OAuth2 Client Credentials]]
 
 ## 3. Tester la connexion
 

@@ -1,4 +1,4 @@
-# 13 — Processus de release
+# 13 - Processus de release
 
 ## Principe
 

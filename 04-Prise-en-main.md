@@ -1,4 +1,4 @@
-# 04 — Prise en main
+# 04 - Prise en main
 
 ## Objectif
 

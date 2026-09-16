@@ -1,4 +1,4 @@
-# 15 — Checklists opérationnelles
+# 15 - Checklists opérationnelles
 
 ## Avant une nouvelle connexion
 

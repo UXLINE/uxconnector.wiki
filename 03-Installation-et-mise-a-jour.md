@@ -1,4 +1,4 @@
-# 03 — Installation et mise à jour
+# 03 - Installation et mise à jour
 
 ## Prérequis
 

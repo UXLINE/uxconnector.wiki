@@ -1,4 +1,4 @@
-# 16 — Plan des captures
+# 16 - Plan des captures
 
 Cette page sert de checklist pour compléter progressivement le Wiki avec les écrans réels d'UXConnector.
 
@@ -21,18 +21,18 @@ Cette page sert de checklist pour compléter progressivement le Wiki avec les é
 
 ### Connexions
 
-- [ ] `images/connections/01-list-connections.png` — liste des connexions ;
-- [ ] `images/connections/02-create-connection.png` — création d'une connexion ;
-- [ ] `images/connections/03-test-success.png` — résultat d'un test réussi.
+- [ ] `images/connections/01-list-connections.png` - liste des connexions ;
+- [ ] `images/connections/02-create-connection.png` - création d'une connexion ;
+- [ ] `images/connections/03-test-success.png` - résultat d'un test réussi.
 
 ### GLPI High-Level
 
-- [ ] `images/glpi-hl/01-connection-glpi-hl.png` — connexion GLPI source ;
-- [ ] `images/glpi-hl/02-oauth-password.png` — paramètres OAuth2 Password ;
-- [ ] `images/glpi-hl/03-jobs-six-assets.png` — les six jobs ;
-- [ ] `images/glpi-hl/04-computer-job.png` — fiche job Ordinateurs ;
-- [ ] `images/glpi-hl/05-execution-success.png` — exécution réussie ;
-- [ ] `images/glpi-hl/06-computer-enriched.png` — asset enrichi dans la cible.
+- [ ] `images/glpi-hl/01-connection-glpi-hl.png` - connexion GLPI source ;
+- [ ] `images/glpi-hl/02-oauth-password.png` - paramètres OAuth2 Password ;
+- [ ] `images/glpi-hl/03-jobs-six-assets.png` - les six jobs ;
+- [ ] `images/glpi-hl/04-computer-job.png` - fiche job Ordinateurs ;
+- [ ] `images/glpi-hl/05-execution-success.png` - exécution réussie ;
+- [ ] `images/glpi-hl/06-computer-enriched.png` - asset enrichi dans la cible.
 
 ### Jobs / mappings
 
@@ -43,10 +43,10 @@ Cette page sert de checklist pour compléter progressivement le Wiki avec les é
 
 ### Zendesk
 
-- [ ] `images/zendesk/04-jobs-list.png` — liste des jobs Zendesk ;
-- [ ] `images/zendesk/05-ticket-imported.png` — ticket repris dans GLPI ;
-- [ ] `images/zendesk/06-comments-attachments.png` — commentaires et documents ;
-- [ ] `images/zendesk/07-itil-category.png` — catégorie hiérarchique reconstruite.
+- [ ] `images/zendesk/04-jobs-list.png` - liste des jobs Zendesk ;
+- [ ] `images/zendesk/05-ticket-imported.png` - ticket repris dans GLPI ;
+- [ ] `images/zendesk/06-comments-attachments.png` - commentaires et documents ;
+- [ ] `images/zendesk/07-itil-category.png` - catégorie hiérarchique reconstruite.
 
 ### Troubleshooting
 

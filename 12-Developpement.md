@@ -1,4 +1,4 @@
-# 12 — Développement
+# 12 - Développement
 
 ## Structure
 
