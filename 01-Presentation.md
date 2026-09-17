@@ -1,44 +1,44 @@
-# 01 - PrÃ©sentation
+# 01 - Présentation
 
 ## Objectif
 
-UXConnector permet de dÃ©clarer une connexion Ã  un systÃ¨me tiers une seule fois puis de lui associer une ou plusieurs interactions de synchronisation. Le moteur reste gÃ©nÃ©rique ; les particularitÃ©s d'un systÃ¨me sont principalement portÃ©es par les manifests du catalogue et, lorsque nÃ©cessaire, par des post-processors spÃ©cialisÃ©s.
+UXConnector permet de déclarer une connexion à un système tiers une seule fois puis de lui associer une ou plusieurs interactions de synchronisation. Le moteur reste générique ; les particularités d'un système sont principalement portées par les manifests du catalogue et, lorsque nécessaire, par des post-processors spécialisés.
 
 ## Concepts principaux
 
 ```text
 ConnectorTemplate
-        â†“
+        v
 Connection / AuthConfig
-endpoint + auth + secret protÃ©gÃ©
-        â†“
+endpoint + auth + secret protégé
+        v
 SyncJob / Interaction
-polling / webhook / Ã©vÃ©nement GLPI
-        â†“
+polling / webhook / événement GLPI
+        v
 ObjectLink
-Ã©quivalence objet externe â†” objet GLPI
-        â†“
+équivalence objet externe <-> objet GLPI
+        v
 SyncExecution
-historique et rÃ©sultat du run
+historique et résultat du run
 ```
 
-Une **Connection** porte le point d'accÃ¨s et l'authentification. Un **Job** porte le flux : ressource distante, pagination, mappings, cible GLPI et stratÃ©gie de rÃ©conciliation.
+Une **Connection** porte le point d'accès et l'authentification. Un **Job** porte le flux : ressource distante, pagination, mappings, cible GLPI et stratégie de réconciliation.
 
 ## Ce que fait UXConnector
 
-- appels HTTP authentifiÃ©s ;
-- mappings dÃ©claratifs source â†’ cible ;
+- appels HTTP authentifiés ;
+- mappings déclaratifs source -> cible ;
 - transformations simples de valeurs ;
 - pagination `offset`, `count_offset`, `cursor`, `next_link` ;
-- checkpoints persistants sur les flux incrÃ©mentiels ;
-- crÃ©ation / mise Ã  jour d'objets GLPI ;
+- checkpoints persistants sur les flux incrémentiels ;
+- création / mise à jour d'objets GLPI ;
 - idempotence avec `ObjectLink` ;
-- historique des exÃ©cutions ;
-- enrichissements spÃ©cialisÃ©s pour certains connecteurs.
+- historique des exécutions ;
+- enrichissements spécialisés pour certains connecteurs.
 
 ## Ce qu'UXConnector ne doit pas devenir
 
-UXConnector n'a pas vocation Ã  remplacer les mÃ©canismes natifs GLPI lorsqu'ils sont plus pertinents. Par exemple, dans une migration de parc vers un futur GLPI Cloud, UXConnector peut constituer le **socle initial** ; une fois les agents GLPI redirigÃ©s, GLPI Inventory reprend la maintenance des donnÃ©es techniques vivantes et des relations matÃ©rielles dÃ©tectables.
+UXConnector n'a pas vocation à remplacer les mécanismes natifs GLPI lorsqu'ils sont plus pertinents. Par exemple, dans une migration de parc vers un futur GLPI Cloud, UXConnector peut constituer le **socle initial** ; une fois les agents GLPI redirigés, GLPI Inventory reprend la maintenance des données techniques vivantes et des relations matérielles détectables.
 
 > [!IMPORTANT]
-> Le moteur de connexion n'est pas une garantie de qualitÃ© de donnÃ©es. La qualitÃ© d'une migration dÃ©pend aussi des identifiants disponibles, de la stratÃ©gie de rapprochement, de l'ordre des jobs et des contrÃ´les rÃ©alisÃ©s dans la cible.
+> Le moteur de connexion n'est pas une garantie de qualité de données. La qualité d'une migration dépend aussi des identifiants disponibles, de la stratégie de rapprochement, de l'ordre des jobs et des contrôles réalisés dans la cible.

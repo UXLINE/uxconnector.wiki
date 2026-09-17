@@ -18,13 +18,13 @@ flowchart TB
     SJ --> EX[SyncExecution]
 ```
 
-## Principe de sÃ©paration
+## Principe de séparation
 
-Le runtime gÃ©nÃ©rique ne doit pas connaÃ®tre en dur Zendesk, Jira ou un tenant particulier. Les Ã©lÃ©ments spÃ©cifiques sont placÃ©s dans :
+Le runtime générique ne doit pas connaître en dur Zendesk, Jira ou un tenant particulier. Les éléments spécifiques sont placés dans :
 
 - `resources/connectors/<connecteur>/connector.json` ;
-- transformations dÃ©diÃ©es ;
-- post-processors lorsque le mÃ©tier ne peut pas Ãªtre exprimÃ© par un simple mapping.
+- transformations dédiées ;
+- post-processors lorsque le métier ne peut pas être exprimé par un simple mapping.
 
 ## Flux inbound
 
@@ -46,8 +46,8 @@ sequenceDiagram
 
 ## Pagination
 
-Les stratÃ©gies disponibles permettent de traiter de gros volumes sans charger l'ensemble du rÃ©sultat en mÃ©moire. Pour un flux paginÃ©, le traitement doit Ãªtre vu comme une suite de transactions fonctionnelles : **lire une page, traiter, contrÃ´ler, puis passer Ã  la suivante**.
+Les stratégies disponibles permettent de traiter de gros volumes sans charger l'ensemble du résultat en mémoire. Pour un flux paginé, le traitement doit être vu comme une suite de transactions fonctionnelles : **lire une page, traiter, contrôler, puis passer à la suivante**.
 
-## Ã‰criture GLPI
+## Écriture GLPI
 
-Les champs inscriptibles sont volontairement limitÃ©s par la politique `TargetFieldPolicy`. Le champ `entities_id`, notamment, ne doit pas Ãªtre utilisÃ© comme un mapping libre ; l'affectation d'entitÃ© doit passer par la stratÃ©gie dÃ©diÃ©e.
+Les champs inscriptibles sont volontairement limités par la politique `TargetFieldPolicy`. Le champ `entities_id`, notamment, ne doit pas être utilisé comme un mapping libre ; l'affectation d'entité doit passer par la stratégie dédiée.

@@ -2,59 +2,59 @@
 
 ## Pourquoi ObjectLink existe
 
-Un systÃ¨me source possÃ¨de ses propres IDs. GLPI possÃ¨de les siens. `ObjectLink` conserve l'Ã©quivalence durable entre les deux.
+Un système source possède ses propres IDs. GLPI possède les siens. `ObjectLink` conserve l'équivalence durable entre les deux.
 
 ```text
 Connection : GLPI PARC 1
 Source type : Computer
 Source ID : 1234
-            â†“
+            v
 ObjectLink
-            â†“
+            v
 GLPI cible : Computer ID 987
 ```
 
-Lors d'un second run, UXConnector retrouve `987` au lieu de crÃ©er un nouvel ordinateur.
+Lors d'un second run, UXConnector retrouve `987` au lieu de créer un nouvel ordinateur.
 
 ## Idempotence
 
-Un flux est idempotent si le rejouer avec les mÃªmes donnÃ©es ne crÃ©e pas de nouvel effet mÃ©tier indÃ©sirable.
+Un flux est idempotent si le rejouer avec les mêmes données ne crée pas de nouvel effet métier indésirable.
 
 Test minimal :
 
 ```text
-Run 1 : 2 000 assets crÃ©Ã©s / mis Ã  jour
-Run 2 : mÃªmes 2 000 assets retrouvÃ©s
-Nombre total : inchangÃ©
+Run 1 : 2 000 assets créés / mis à jour
+Run 2 : mêmes 2 000 assets retrouvés
+Nombre total : inchangé
 ```
 
 ## Multi-source
 
-Cas diffÃ©rent :
+Cas différent :
 
 ```text
 GLPI source A : Computer ID 12, Serial ABC123
 GLPI source B : Computer ID 880, Serial ABC123
 ```
 
-Les IDs source sont diffÃ©rents. Deux ObjectLinks peuvent donc pointer vers un mÃªme objet cible **si la stratÃ©gie mÃ©tier de rÃ©conciliation l'autorise**.
+Les IDs source sont différents. Deux ObjectLinks peuvent donc pointer vers un même objet cible **si la stratégie métier de réconciliation l'autorise**.
 
 > [!CAUTION]
-> Ne jamais utiliser l'ID source comme clÃ© de dÃ©doublonnage inter-sources.
+> Ne jamais utiliser l'ID source comme clé de dédoublonnage inter-sources.
 
-## Collision d'identitÃ©
+## Collision d'identité
 
-Si plusieurs objets cibles correspondent Ã  une clÃ© considÃ©rÃ©e comme unique, le systÃ¨me doit prÃ©fÃ©rer l'Ã©chec contrÃ´lÃ© Ã  une sÃ©lection arbitraire.
+Si plusieurs objets cibles correspondent à une clé considérée comme unique, le système doit préférer l'échec contrôlé à une sélection arbitraire.
 
-## RÃ©paration
+## Réparation
 
 En cas de suspicion :
 
-1. arrÃªter le job concernÃ© ;
+1. arrêter le job concerné ;
 2. identifier l'objet source ;
 3. identifier les candidats GLPI ;
 4. inspecter ObjectLink ;
-5. corriger la donnÃ©e mÃ©tier ou le lien ;
-6. rejouer sur un pÃ©rimÃ¨tre limitÃ©.
+5. corriger la donnée métier ou le lien ;
+6. rejouer sur un périmètre limité.
 
-Ne pas supprimer des liens en masse sans scÃ©nario de reprise documentÃ©.
+Ne pas supprimer des liens en masse sans scénario de reprise documenté.

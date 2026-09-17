@@ -1,27 +1,27 @@
-# 03 - Installation et mise Ã  jour
+# 03 - Installation et mise à jour
 
-## PrÃ©requis
+## Prérequis
 
 - GLPI 11.x ;
 - PHP >= 8.2 ;
-- accÃ¨s administrateur GLPI ;
-- accÃ¨s au systÃ¨me tiers Ã  connecter ;
-- package UXConnector validÃ© pour la version cible.
+- accès administrateur GLPI ;
+- accès au système tiers à connecter ;
+- package UXConnector validé pour la version cible.
 
 ## Installation
 
-Le package doit contenir un seul rÃ©pertoire racine :
+Le package doit contenir un seul répertoire racine :
 
 ```text
 uxconnector/
-â”œâ”€â”€ setup.php
-â”œâ”€â”€ hook.php
-â”œâ”€â”€ src/
-â”œâ”€â”€ front/
-â”œâ”€â”€ resources/
-â”œâ”€â”€ templates/
-â”œâ”€â”€ sql/
-â””â”€â”€ vendor/
+|-- setup.php
+|-- hook.php
+|-- src/
+|-- front/
+|-- resources/
+|-- templates/
+|-- sql/
+\-- vendor/
 ```
 
 Copier ce dossier dans :
@@ -32,16 +32,16 @@ Copier ce dossier dans :
 
 Puis dans GLPI : **Configuration > Plugins > UXConnector > Installer > Activer**.
 
-## Mise Ã  jour
+## Mise à jour
 
 1. sauvegarder la base GLPI ;
 2. sauvegarder le dossier actuel du plugin ;
 3. remplacer le dossier `plugins/uxconnector` par le contenu de la nouvelle release ;
-4. **ne pas dÃ©sinstaller le plugin** ;
-5. dans GLPI, cliquer sur **Mettre Ã  jour** si proposÃ© ;
-6. vider le cache si nÃ©cessaire ;
+4. **ne pas désinstaller le plugin** ;
+5. dans GLPI, cliquer sur **Mettre à jour** si proposé ;
+6. vider le cache si nécessaire ;
 7. tester une connexion existante ;
-8. lancer un job de faible volume avant une exÃ©cution massive.
+8. lancer un job de faible volume avant une exécution massive.
 
 Commande utile :
 
@@ -50,16 +50,16 @@ php bin/console cache:clear
 ```
 
 > [!CAUTION]
-> DÃ©sinstaller le plugin dans le cadre d'une simple mise Ã  jour peut supprimer des donnÃ©es ou casser les liens de synchronisation selon le mÃ©canisme de dÃ©sinstallation de la version utilisÃ©e. Toujours faire une mise Ã  jour in-place.
+> Désinstaller le plugin dans le cadre d'une simple mise à jour peut supprimer des données ou casser les liens de synchronisation selon le mécanisme de désinstallation de la version utilisée. Toujours faire une mise à jour in-place.
 
-## AprÃ¨s mise Ã  jour
+## Après mise à jour
 
-ContrÃ´ler au minimum :
+Contrôler au minimum :
 
-- version affichÃ©e ;
-- prÃ©sence des connexions ;
-- prÃ©sence des jobs ;
-- accÃ¨s aux secrets existants ;
+- version affichée ;
+- présence des connexions ;
+- présence des jobs ;
+- accès aux secrets existants ;
 - test d'une connexion ;
-- historique d'exÃ©cution ;
-- absence de duplication sur un job rejouÃ©.
+- historique d'exécution ;
+- absence de duplication sur un job rejoué.
