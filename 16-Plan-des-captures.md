@@ -1,39 +1,39 @@
 # 16 - Plan des captures
 
-Cette page sert de checklist pour compléter progressivement le Wiki avec les écrans réels d'UXConnector.
+Cette page sert de checklist pour complÃ©ter progressivement le Wiki avec les Ã©crans rÃ©els d'UXConnector.
 
-## Règles de préparation des captures
+## RÃ¨gles de prÃ©paration des captures
 
 - masquer secrets, tokens et mots de passe ;
-- masquer les données personnelles non nécessaires ;
-- préférer des environnements de test ;
-- ne pas afficher un domaine client si ce n'est pas nécessaire à la compréhension ;
-- conserver une résolution lisible ;
-- ajouter un cadre / numéro uniquement si cela facilite le mode opératoire.
+- masquer les donnÃ©es personnelles non nÃ©cessaires ;
+- prÃ©fÃ©rer des environnements de test ;
+- ne pas afficher un domaine client si ce n'est pas nÃ©cessaire Ã  la comprÃ©hension ;
+- conserver une rÃ©solution lisible ;
+- ajouter un cadre / numÃ©ro uniquement si cela facilite le mode opÃ©ratoire.
 
-## Captures déjà intégrées
+## Captures dÃ©jÃ  intÃ©grÃ©es
 
-Ces captures sont intégrées directement dans les pages concernées avec des liens Markdown relatifs `images/...`.
+Ces captures sont intÃ©grÃ©es directement dans les pages concernÃ©es avec des liens Markdown relatifs `images/...`.
 
-- [x] création OAuth Zendesk avec secret masqué ;
+- [x] crÃ©ation OAuth Zendesk avec secret masquÃ© ;
 - [x] Connection Zendesk ;
 - [x] champs OAuth2 Client Credentials.
 
-## Captures à fournir
+## Captures Ã  fournir
 
 ### Connexions
 
 - [ ] `images/connections/01-list-connections.png` - liste des connexions ;
-- [ ] `images/connections/02-create-connection.png` - création d'une connexion ;
-- [ ] `images/connections/03-test-success.png` - résultat d'un test réussi.
+- [ ] `images/connections/02-create-connection.png` - crÃ©ation d'une connexion ;
+- [ ] `images/connections/03-test-success.png` - rÃ©sultat d'un test rÃ©ussi.
 
 ### GLPI High-Level
 
 - [ ] `images/glpi-hl/01-connection-glpi-hl.png` - connexion GLPI source ;
-- [ ] `images/glpi-hl/02-oauth-password.png` - paramètres OAuth2 Password ;
+- [ ] `images/glpi-hl/02-oauth-password.png` - paramÃ¨tres OAuth2 Password ;
 - [ ] `images/glpi-hl/03-jobs-six-assets.png` - les six jobs ;
 - [ ] `images/glpi-hl/04-computer-job.png` - fiche job Ordinateurs ;
-- [ ] `images/glpi-hl/05-execution-success.png` - exécution réussie ;
+- [ ] `images/glpi-hl/05-execution-success.png` - exÃ©cution rÃ©ussie ;
 - [ ] `images/glpi-hl/06-computer-enriched.png` - asset enrichi dans la cible.
 
 ### Jobs / mappings
@@ -48,14 +48,14 @@ Ces captures sont intégrées directement dans les pages concernées avec des li
 - [ ] `images/zendesk/04-jobs-list.png` - liste des jobs Zendesk ;
 - [ ] `images/zendesk/05-ticket-imported.png` - ticket repris dans GLPI ;
 - [ ] `images/zendesk/06-comments-attachments.png` - commentaires et documents ;
-- [ ] `images/zendesk/07-itil-category.png` - catégorie hiérarchique reconstruite.
+- [ ] `images/zendesk/07-itil-category.png` - catÃ©gorie hiÃ©rarchique reconstruite.
 
 ### Troubleshooting
 
 - [ ] timeout PHP ;
 - [ ] 404 resource path ;
-- [ ] historique d'un run en échec ;
-- [ ] exemple de collision / doublon contrôlé.
+- [ ] historique d'un run en Ã©chec ;
+- [ ] exemple de collision / doublon contrÃ´lÃ©.
 
 ## Convention de nommage
 
@@ -63,4 +63,4 @@ Ces captures sont intégrées directement dans les pages concernées avec des li
 NN-sujet-court.png
 ```
 
-Les images sont versionnées dans le dépôt Wiki afin que les liens relatifs restent stables.
+Les images sont versionnÃ©es dans le dÃ©pÃ´t Wiki afin que les liens relatifs restent stables.

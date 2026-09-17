@@ -1,32 +1,32 @@
-# 12 - Développement
+# 12 - DÃ©veloppement
 
 ## Structure
 
 ```text
 src/
-├── Application/
-├── Domain/
-├── Infrastructure/
-└── Presentation/
+â”œâ”€â”€ Application/
+â”œâ”€â”€ Domain/
+â”œâ”€â”€ Infrastructure/
+â””â”€â”€ Presentation/
 ```
 
-Le plugin suit une approche Clean Architecture / DDD : le domaine ne doit pas dépendre des détails d'infrastructure ou d'un éditeur externe.
+Le plugin suit une approche Clean Architecture / DDD : le domaine ne doit pas dÃ©pendre des dÃ©tails d'infrastructure ou d'un Ã©diteur externe.
 
 ## Ajouter un connecteur
 
-Priorité à un manifest déclaratif dans :
+PrioritÃ© Ã  un manifest dÃ©claratif dans :
 
 ```text
 resources/connectors/<id>/connector.json
 ```
 
-Un connecteur décrit notamment : endpoint suggéré, test path, méthodes d'authentification et jobs disponibles.
+Un connecteur dÃ©crit notamment : endpoint suggÃ©rÃ©, test path, mÃ©thodes d'authentification et jobs disponibles.
 
-N'ajouter un post-processor spécifique que lorsque le comportement métier ne peut pas être exprimé proprement par les primitives génériques.
+N'ajouter un post-processor spÃ©cifique que lorsque le comportement mÃ©tier ne peut pas Ãªtre exprimÃ© proprement par les primitives gÃ©nÃ©riques.
 
 ## Ajouter un job
 
-Définir :
+DÃ©finir :
 
 - ID stable ;
 - nom ;
@@ -36,9 +36,9 @@ Définir :
 - pagination ;
 - match field ;
 - mappings ;
-- paramètres utilisateurs.
+- paramÃ¨tres utilisateurs.
 
-## Contrôles locaux
+## ContrÃ´les locaux
 
 Selon l'environnement :
 
@@ -53,12 +53,12 @@ composer lint:glpi
 
 - test du parsing ;
 - test de pagination ;
-- test de réconciliation ;
+- test de rÃ©conciliation ;
 - test de second run ;
 - test de collision ;
 - test d'erreur HTTP ;
-- test d'autorisation GLPI si écriture.
+- test d'autorisation GLPI si Ã©criture.
 
-## Règle de conception
+## RÃ¨gle de conception
 
-Ne jamais coder en dur un tenant, un domaine client, un ID de référentiel ou un secret dans le runtime.
+Ne jamais coder en dur un tenant, un domaine client, un ID de rÃ©fÃ©rentiel ou un secret dans le runtime.

@@ -1,59 +1,59 @@
-# 15 - Checklists opérationnelles
+# 15 - Checklists opÃ©rationnelles
 
 ## Avant une nouvelle connexion
 
-- [ ] endpoint confirmé ;
-- [ ] compte technique dédié ;
+- [ ] endpoint confirmÃ© ;
+- [ ] compte technique dÃ©diÃ© ;
 - [ ] droits minimaux ;
-- [ ] méthode OAuth / auth confirmée ;
-- [ ] secret stocké hors documentation ;
-- [ ] test path léger ;
+- [ ] mÃ©thode OAuth / auth confirmÃ©e ;
+- [ ] secret stockÃ© hors documentation ;
+- [ ] test path lÃ©ger ;
 - [ ] test de connexion 2xx.
 
 ## Avant un nouveau job
 
-- [ ] objet cible identifié ;
-- [ ] resource path confirmé ;
-- [ ] JSON source observé ;
-- [ ] pagination confirmée ;
+- [ ] objet cible identifiÃ© ;
+- [ ] resource path confirmÃ© ;
+- [ ] JSON source observÃ© ;
+- [ ] pagination confirmÃ©e ;
 - [ ] match field compris ;
-- [ ] mappings contrôlés ;
-- [ ] entité cible définie ;
-- [ ] faible volume de test configuré.
+- [ ] mappings contrÃ´lÃ©s ;
+- [ ] entitÃ© cible dÃ©finie ;
+- [ ] faible volume de test configurÃ©.
 
-## Après le premier run
+## AprÃ¨s le premier run
 
-- [ ] nombre traité cohérent ;
-- [ ] échecs analysés ;
-- [ ] échantillon contrôlé dans GLPI ;
-- [ ] référentiels corrects ;
-- [ ] aucun ID source copié comme ID cible ;
-- [ ] pièces jointes / commentaires contrôlés si applicable.
+- [ ] nombre traitÃ© cohÃ©rent ;
+- [ ] Ã©checs analysÃ©s ;
+- [ ] Ã©chantillon contrÃ´lÃ© dans GLPI ;
+- [ ] rÃ©fÃ©rentiels corrects ;
+- [ ] aucun ID source copiÃ© comme ID cible ;
+- [ ] piÃ¨ces jointes / commentaires contrÃ´lÃ©s si applicable.
 
-## Après le deuxième run
+## AprÃ¨s le deuxiÃ¨me run
 
 - [ ] pas de hausse anormale du nombre d'objets ;
-- [ ] ObjectLinks présents ;
-- [ ] mises à jour attendues seulement ;
-- [ ] pas de duplication métier.
+- [ ] ObjectLinks prÃ©sents ;
+- [ ] mises Ã  jour attendues seulement ;
+- [ ] pas de duplication mÃ©tier.
 
 ## Avant un import massif
 
 - [ ] sauvegarde base ;
-- [ ] version UXConnector notée ;
-- [ ] SHA-256 de la release noté ;
-- [ ] périmètre et date de référence figés ;
-- [ ] procédure de rollback ;
-- [ ] fenêtre d'exécution ;
-- [ ] personne responsable du contrôle post-run.
+- [ ] version UXConnector notÃ©e ;
+- [ ] SHA-256 de la release notÃ© ;
+- [ ] pÃ©rimÃ¨tre et date de rÃ©fÃ©rence figÃ©s ;
+- [ ] procÃ©dure de rollback ;
+- [ ] fenÃªtre d'exÃ©cution ;
+- [ ] personne responsable du contrÃ´le post-run.
 
 ## Avant une bascule Cloud
 
-- [ ] consolidation des quatre sources terminée ;
-- [ ] doublons traités ;
+- [ ] consolidation des quatre sources terminÃ©e ;
+- [ ] doublons traitÃ©s ;
 - [ ] serial / UUID fiables ;
-- [ ] stratégie utilisateurs / Entra / SCIM définie ;
-- [ ] dump final validé ;
-- [ ] règles d'inventaire cible préparées ;
+- [ ] stratÃ©gie utilisateurs / Entra / SCIM dÃ©finie ;
+- [ ] dump final validÃ© ;
+- [ ] rÃ¨gles d'inventaire cible prÃ©parÃ©es ;
 - [ ] plan de redirection des agents ;
-- [ ] test anti-doublon après premier inventaire Cloud.
+- [ ] test anti-doublon aprÃ¨s premier inventaire Cloud.

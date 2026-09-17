@@ -1,53 +1,53 @@
-# 07 - Garde-fous et règles d'utilisation
+# 07 - Garde-fous et rÃ¨gles d'utilisation
 
-Cette page doit être lue avant toute exécution massive.
+Cette page doit Ãªtre lue avant toute exÃ©cution massive.
 
-## Règle 1 - Toujours tester la connexion avant un job
+## RÃ¨gle 1 - Toujours tester la connexion avant un job
 
 ```text
-Connection → Authentication → Test → Job → Test limité → Import complet
+Connection â†’ Authentication â†’ Test â†’ Job â†’ Test limitÃ© â†’ Import complet
 ```
 
-## Règle 2 - Toujours démarrer petit
+## RÃ¨gle 2 - Toujours dÃ©marrer petit
 
-Tester d'abord un objet ou une page réduite. Un import de plusieurs milliers d'objets ne doit jamais être le premier essai.
+Tester d'abord un objet ou une page rÃ©duite. Un import de plusieurs milliers d'objets ne doit jamais Ãªtre le premier essai.
 
-## Règle 3 - Ne jamais recopier les IDs d'une instance dans une autre
+## RÃ¨gle 3 - Ne jamais recopier les IDs d'une instance dans une autre
 
-Un ID GLPI ou Zendesk est local à son système. Résoudre les références par une clé métier puis utiliser l'ID **de la cible**.
+Un ID GLPI ou Zendesk est local Ã  son systÃ¨me. RÃ©soudre les rÃ©fÃ©rences par une clÃ© mÃ©tier puis utiliser l'ID **de la cible**.
 
-## Règle 4 - Privilégier les identifiants forts
+## RÃ¨gle 4 - PrivilÃ©gier les identifiants forts
 
-Pour les ordinateurs : UUID, série, numéro d'inventaire, puis nom seulement si la politique le permet.
+Pour les ordinateurs : UUID, sÃ©rie, numÃ©ro d'inventaire, puis nom seulement si la politique le permet.
 
-Pour un type d'asset présentant un fort risque d'homonymie, éviter le rapprochement par nom seul.
+Pour un type d'asset prÃ©sentant un fort risque d'homonymie, Ã©viter le rapprochement par nom seul.
 
-## Règle 5 - Comprendre la portée d'ObjectLink
+## RÃ¨gle 5 - Comprendre la portÃ©e d'ObjectLink
 
-`ObjectLink` protège les relances d'une même source. Il ne garantit pas qu'un objet provenant de deux sources différentes sera fusionné automatiquement.
+`ObjectLink` protÃ¨ge les relances d'une mÃªme source. Il ne garantit pas qu'un objet provenant de deux sources diffÃ©rentes sera fusionnÃ© automatiquement.
 
-## Règle 6 - Ne pas supprimer un ObjectLink manuellement
+## RÃ¨gle 6 - Ne pas supprimer un ObjectLink manuellement
 
 > [!CAUTION]
-> La suppression d'un ObjectLink peut faire perdre à UXConnector la mémoire de l'équivalence source/cible. Un run ultérieur peut alors tenter une nouvelle création ou une autre réconciliation.
+> La suppression d'un ObjectLink peut faire perdre Ã  UXConnector la mÃ©moire de l'Ã©quivalence source/cible. Un run ultÃ©rieur peut alors tenter une nouvelle crÃ©ation ou une autre rÃ©conciliation.
 
 Avant toute suppression : identifier le job, l'external ID, l'objet GLPI cible et documenter le motif.
 
-## Règle 7 - Ne pas modifier un Match Field en production sans analyse
+## RÃ¨gle 7 - Ne pas modifier un Match Field en production sans analyse
 
-Changer le `match_field` change le sens même de la réconciliation. Un job déjà exploité doit être considéré comme versionné.
+Changer le `match_field` change le sens mÃªme de la rÃ©conciliation. Un job dÃ©jÃ  exploitÃ© doit Ãªtre considÃ©rÃ© comme versionnÃ©.
 
-## Règle 8 - Contrôler les mappings avant chaque nouveau périmètre
+## RÃ¨gle 8 - ContrÃ´ler les mappings avant chaque nouveau pÃ©rimÃ¨tre
 
-Ne pas supposer qu'un mapping valide sur une source est valide sur une autre. Contrôler types, valeurs possibles, champs obligatoires et transformations.
+Ne pas supposer qu'un mapping valide sur une source est valide sur une autre. ContrÃ´ler types, valeurs possibles, champs obligatoires et transformations.
 
-## Règle 9 - Anticiper la future source d'identité
+## RÃ¨gle 9 - Anticiper la future source d'identitÃ©
 
-Si Entra ID / SCIM doit être la source autoritative dans la cible finale, éviter de créer automatiquement des comptes actifs locaux qui entreraient ensuite en doublon.
+Si Entra ID / SCIM doit Ãªtre la source autoritative dans la cible finale, Ã©viter de crÃ©er automatiquement des comptes actifs locaux qui entreraient ensuite en doublon.
 
-Pour les utilisateurs : définir à l'avance la clé de rapprochement `email / UPN`, le traitement des comptes historiques et la règle de désactivation.
+Pour les utilisateurs : dÃ©finir Ã  l'avance la clÃ© de rapprochement `email / UPN`, le traitement des comptes historiques et la rÃ¨gle de dÃ©sactivation.
 
-## Règle 10 - Les secrets restent dans le coffre
+## RÃ¨gle 10 - Les secrets restent dans le coffre
 
 Jamais de secret dans :
 
@@ -55,26 +55,26 @@ Jamais de secret dans :
 - un job ;
 - un README ;
 - le Wiki ;
-- un screenshot non masqué ;
+- un screenshot non masquÃ© ;
 - Git ;
 - une URL.
 
-## Règle 11 - Séparer reprise initiale et delta
+## RÃ¨gle 11 - SÃ©parer reprise initiale et delta
 
-Un import de stock et une synchronisation incrémentielle n'ont pas les mêmes hypothèses ni les mêmes contrôles.
+Un import de stock et une synchronisation incrÃ©mentielle n'ont pas les mÃªmes hypothÃ¨ses ni les mÃªmes contrÃ´les.
 
-## Règle 12 - Vérifier le résultat métier, pas seulement le statut du job
+## RÃ¨gle 12 - VÃ©rifier le rÃ©sultat mÃ©tier, pas seulement le statut du job
 
-`Succès` signifie que le moteur a terminé. Il faut encore vérifier les données dans GLPI.
+`SuccÃ¨s` signifie que le moteur a terminÃ©. Il faut encore vÃ©rifier les donnÃ©es dans GLPI.
 
-## Règle 13 - Préserver l'historique des exécutions
+## RÃ¨gle 13 - PrÃ©server l'historique des exÃ©cutions
 
-L'historique sert au diagnostic et à l'audit. Éviter les purges manuelles pendant une phase de migration.
+L'historique sert au diagnostic et Ã  l'audit. Ã‰viter les purges manuelles pendant une phase de migration.
 
-## Règle 14 - Ne pas doubler un mécanisme natif GLPI sans nécessité
+## RÃ¨gle 14 - Ne pas doubler un mÃ©canisme natif GLPI sans nÃ©cessitÃ©
 
-Si GLPI Inventory doit devenir la source technique vivante après la migration, ne reconstruire dans UXConnector que ce qui est réellement nécessaire au socle initial.
+Si GLPI Inventory doit devenir la source technique vivante aprÃ¨s la migration, ne reconstruire dans UXConnector que ce qui est rÃ©ellement nÃ©cessaire au socle initial.
 
-## Règle 15 - Toujours prévoir un rollback
+## RÃ¨gle 15 - Toujours prÃ©voir un rollback
 
-Avant un import massif : sauvegarde DB, périmètre identifié, horodatage, liste des jobs exécutés, règle de retour arrière.
+Avant un import massif : sauvegarde DB, pÃ©rimÃ¨tre identifiÃ©, horodatage, liste des jobs exÃ©cutÃ©s, rÃ¨gle de retour arriÃ¨re.

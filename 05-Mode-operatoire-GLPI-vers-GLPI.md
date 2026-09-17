@@ -1,4 +1,4 @@
-# 05 - Mode opératoire GLPI → GLPI
+# 05 - Mode opÃ©ratoire GLPI â†’ GLPI
 
 ## Objectif
 
@@ -8,16 +8,16 @@ Le connecteur 2.17.1 fournit six jobs standards :
 
 | Ordre | Job | Ressource |
 |---:|---|---|
-| 1 | GLPI source → Ordinateurs | `/api.php/Assets/Computer` |
-| 2 | GLPI source → Moniteurs | `/api.php/Assets/Monitor` |
-| 3 | GLPI source → Téléphones | `/api.php/Assets/Phone` |
-| 4 | GLPI source → Périphériques | `/api.php/Assets/Peripheral` |
-| 5 | GLPI source → Imprimantes | `/api.php/Assets/Printer` |
-| 6 | GLPI source → Équipements réseau | `/api.php/Assets/NetworkEquipment` |
+| 1 | GLPI source â†’ Ordinateurs | `/api.php/Assets/Computer` |
+| 2 | GLPI source â†’ Moniteurs | `/api.php/Assets/Monitor` |
+| 3 | GLPI source â†’ TÃ©lÃ©phones | `/api.php/Assets/Phone` |
+| 4 | GLPI source â†’ PÃ©riphÃ©riques | `/api.php/Assets/Peripheral` |
+| 5 | GLPI source â†’ Imprimantes | `/api.php/Assets/Printer` |
+| 6 | GLPI source â†’ Ã‰quipements rÃ©seau | `/api.php/Assets/NetworkEquipment` |
 
-## Préparation du GLPI source
+## PrÃ©paration du GLPI source
 
-Créer un compte technique dédié avec le strict niveau de lecture requis. Créer ensuite un client OAuth compatible avec l'API High-Level.
+CrÃ©er un compte technique dÃ©diÃ© avec le strict niveau de lecture requis. CrÃ©er ensuite un client OAuth compatible avec l'API High-Level.
 
 Configuration type :
 
@@ -33,30 +33,30 @@ Scope          : api
 > [!CAUTION]
 > Ne recopier aucun secret dans le Wiki. Les captures doivent masquer les secrets, tokens, mots de passe et identifiants confidentiels.
 
-## Création de la connexion
+## CrÃ©ation de la connexion
 
-1. créer une Connection de type **GLPI 11 High-Level API** ;
+1. crÃ©er une Connection de type **GLPI 11 High-Level API** ;
 2. renseigner l'endpoint racine ;
 3. configurer OAuth2 Password ;
 4. enregistrer ;
-5. exécuter le test ;
-6. vérifier un HTTP 2xx.
+5. exÃ©cuter le test ;
+6. vÃ©rifier un HTTP 2xx.
 
-### Capture à ajouter
+### Capture Ã  ajouter
 
-Placer une capture anonymisée dans :
+Placer une capture anonymisÃ©e dans :
 
 ```text
 images/glpi-hl/01-connection-glpi-hl.png
 ```
 
-Cette capture n'est pas encore disponible dans le package. Une fois ajoutée, utiliser la syntaxe suivante :
+Cette capture n'est pas encore disponible dans le package. Une fois ajoutÃ©e, utiliser la syntaxe suivante :
 
 ```text
 ![Connexion GLPI High-Level](images/glpi-hl/01-connection-glpi-hl.png)
 ```
 
-## Création des jobs
+## CrÃ©ation des jobs
 
 Instancier les six jobs depuis le catalogue. En 2.17.1, les chemins attendus commencent par `/api.php/Assets/...`.
 
@@ -66,63 +66,63 @@ Exemple Ordinateurs :
 /api.php/Assets/Computer?start=0&limit={{page_size}}
 ```
 
-Pagination : `count_offset`, paramètre d'offset `start`.
+Pagination : `count_offset`, paramÃ¨tre d'offset `start`.
 
-## Identité d'un asset
+## IdentitÃ© d'un asset
 
-Le `match_field` virtuel `asset_identity` applique une stratégie métier. Pour les ordinateurs, la logique privilégie les identifiants les plus forts :
+Le `match_field` virtuel `asset_identity` applique une stratÃ©gie mÃ©tier. Pour les ordinateurs, la logique privilÃ©gie les identifiants les plus forts :
 
 ```text
 UUID
- ↓
+ â†“
 Serial
- ↓
-Numéro d'inventaire
- ↓
-Nom uniquement lorsque le fallback est autorisé
+ â†“
+NumÃ©ro d'inventaire
+ â†“
+Nom uniquement lorsque le fallback est autorisÃ©
 ```
 
 > [!CAUTION]
-> `ObjectLink` garantit l'idempotence d'une même source. Il ne suffit pas à lui seul pour dédupliquer deux objets identiques venant de deux GLPI sources différents. La consolidation multi-source doit aussi s'appuyer sur les identifiants métier.
+> `ObjectLink` garantit l'idempotence d'une mÃªme source. Il ne suffit pas Ã  lui seul pour dÃ©dupliquer deux objets identiques venant de deux GLPI sources diffÃ©rents. La consolidation multi-source doit aussi s'appuyer sur les identifiants mÃ©tier.
 
-## Référentiels
+## RÃ©fÃ©rentiels
 
-Après écriture de l'asset, le post-processing 2.17.x résout les référentiels :
+AprÃ¨s Ã©criture de l'asset, le post-processing 2.17.x rÃ©sout les rÃ©fÃ©rentiels :
 
-- entité ;
+- entitÃ© ;
 - statut ;
 - fabricant ;
 - lieu ;
 - type ;
-- modèle.
+- modÃ¨le.
 
 Le principe est toujours :
 
 ```text
 source.manufacturer.id = 9
 source.manufacturer.name = HP
-              ↓
-chercher / créer "HP" dans la cible
-              ↓
-récupérer l'ID de la cible
-              ↓
+              â†“
+chercher / crÃ©er "HP" dans la cible
+              â†“
+rÃ©cupÃ©rer l'ID de la cible
+              â†“
 affecter manufacturers_id cible
 ```
 
 > [!WARNING]
-> Ne jamais recopier les IDs numériques de la source vers la cible. Les IDs GLPI sont locaux à chaque instance.
+> Ne jamais recopier les IDs numÃ©riques de la source vers la cible. Les IDs GLPI sont locaux Ã  chaque instance.
 
-## Contrôles après import
+## ContrÃ´les aprÃ¨s import
 
-Sur un échantillon, vérifier : nom, série, UUID, numéro d'inventaire, entité, statut, fabricant, lieu, type et modèle.
+Sur un Ã©chantillon, vÃ©rifier : nom, sÃ©rie, UUID, numÃ©ro d'inventaire, entitÃ©, statut, fabricant, lieu, type et modÃ¨le.
 
-Ensuite rejouer le job. Le nombre d'assets ne doit pas augmenter si la source n'a pas changé.
+Ensuite rejouer le job. Le nombre d'assets ne doit pas augmenter si la source n'a pas changÃ©.
 
-## Volumétrie
+## VolumÃ©trie
 
-La taille de page standard est de 100. En 2.17.1, les référentiels résolus sont mis en cache pendant le run et les `update()` inutiles sont évités.
+La taille de page standard est de 100. En 2.17.1, les rÃ©fÃ©rentiels rÃ©solus sont mis en cache pendant le run et les `update()` inutiles sont Ã©vitÃ©s.
 
-Si un import massif rencontre un timeout, voir [Résolution des incidents](11-Resolution-des-incidents).
+Si un import massif rencontre un timeout, voir [RÃ©solution des incidents](11-Resolution-des-incidents).
 
 ## Relation avec GLPI Inventory
 
@@ -133,7 +133,7 @@ flowchart LR
     A[GLPI sources] -->|UXConnector| B[GLPI consolidation]
     B -->|dump| C[GLPI Cloud]
     C -->|redirection agents| D[GLPI Inventory]
-    D --> E[Mise à jour du parc et relations détectables]
+    D --> E[Mise Ã  jour du parc et relations dÃ©tectables]
 ```
 
-UXConnector constitue le socle initial. Les relations physiques réellement observables par les agents peuvent être reconstruites plus tard par GLPI Inventory. Il n'est donc pas nécessaire de dupliquer ce mécanisme dans UXConnector avant la bascule si l'inventaire Cloud doit devenir la source technique vivante.
+UXConnector constitue le socle initial. Les relations physiques rÃ©ellement observables par les agents peuvent Ãªtre reconstruites plus tard par GLPI Inventory. Il n'est donc pas nÃ©cessaire de dupliquer ce mÃ©canisme dans UXConnector avant la bascule si l'inventaire Cloud doit devenir la source technique vivante.

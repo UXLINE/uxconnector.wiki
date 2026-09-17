@@ -1,27 +1,27 @@
-# 09 - Sécurité
+# 09 - SÃ©curitÃ©
 
 ## Secrets
 
-UXConnector stocke les secrets via son mécanisme de coffre chiffré. Les écrans de configuration doivent permettre de conserver un credential existant sans le réafficher.
+UXConnector stocke les secrets via son mÃ©canisme de coffre chiffrÃ©. Les Ã©crans de configuration doivent permettre de conserver un credential existant sans le rÃ©afficher.
 
 > [!CAUTION]
-> Un secret qui apparaît en clair dans une capture, un export ou un dépôt Git doit être considéré comme compromis et renouvelé.
+> Un secret qui apparaÃ®t en clair dans une capture, un export ou un dÃ©pÃ´t Git doit Ãªtre considÃ©rÃ© comme compromis et renouvelÃ©.
 
 ## Transport
 
-Les credentials ne doivent pas être envoyés sur HTTP non chiffré. Utiliser HTTPS et une chaîne de certificats de confiance.
+Les credentials ne doivent pas Ãªtre envoyÃ©s sur HTTP non chiffrÃ©. Utiliser HTTPS et une chaÃ®ne de certificats de confiance.
 
 ## SSRF / destinations
 
-Le moteur contrôle les destinations afin d'éviter que la fonction de connecteur serve à joindre arbitrairement des adresses sensibles ou internes non autorisées.
+Le moteur contrÃ´le les destinations afin d'Ã©viter que la fonction de connecteur serve Ã  joindre arbitrairement des adresses sensibles ou internes non autorisÃ©es.
 
 ## Champs GLPI inscriptibles
 
-`TargetFieldPolicy` limite les champs autorisés. Ne pas contourner ce contrôle en ajoutant des mappings libres vers des champs sensibles.
+`TargetFieldPolicy` limite les champs autorisÃ©s. Ne pas contourner ce contrÃ´le en ajoutant des mappings libres vers des champs sensibles.
 
-## Entités
+## EntitÃ©s
 
-`entities_id` doit être piloté par la stratégie d'affectation d'entité et non par un mapping arbitraire.
+`entities_id` doit Ãªtre pilotÃ© par la stratÃ©gie d'affectation d'entitÃ© et non par un mapping arbitraire.
 
 ## Webhooks
 
@@ -31,17 +31,17 @@ L'endpoint est :
 /plugins/uxconnector/front/webhook.php
 ```
 
-Préférer le header :
+PrÃ©fÃ©rer le header :
 
 ```text
-X-UXConnector-Webhook-Key: <clé>
+X-UXConnector-Webhook-Key: <clÃ©>
 ```
 
-à une clé passée dans l'URL afin de limiter l'exposition dans les logs d'accès.
+Ã  une clÃ© passÃ©e dans l'URL afin de limiter l'exposition dans les logs d'accÃ¨s.
 
-## Principe du moindre privilège
+## Principe du moindre privilÃ¨ge
 
-Créer des comptes techniques dédiés avec les droits strictement requis. Pour un flux de lecture de parc, ne pas utiliser un compte administrateur global si un profil lecture suffit.
+CrÃ©er des comptes techniques dÃ©diÃ©s avec les droits strictement requis. Pour un flux de lecture de parc, ne pas utiliser un compte administrateur global si un profil lecture suffit.
 
 ## Git et documentation
 
@@ -51,4 +51,4 @@ Avant une release :
 git grep -niE 'client_secret|access_token|refresh_token|password'
 ```
 
-Analyser les résultats ; les noms de champs sont légitimes, les valeurs réelles ne le sont pas.
+Analyser les rÃ©sultats ; les noms de champs sont lÃ©gitimes, les valeurs rÃ©elles ne le sont pas.

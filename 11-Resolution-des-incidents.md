@@ -1,79 +1,79 @@
-# 11 - Résolution des incidents
+# 11 - RÃ©solution des incidents
 
 ## HTTP 404 sur un job GLPI High-Level
 
-### Symptôme
+### SymptÃ´me
 
 Le test de connexion fonctionne mais le job renvoie 404.
 
-### Contrôle
+### ContrÃ´le
 
-Vérifier la composition `endpoint + resource_path`.
+VÃ©rifier la composition `endpoint + resource_path`.
 
-Configuration cohérente :
+Configuration cohÃ©rente :
 
 ```text
 Endpoint      : https://glpi-source.example.tld
 Resource path : /api.php/Assets/Computer?start=0&limit=100
 ```
 
-Éviter d'avoir `/api.php` dans l'endpoint **et** dans le resource path, ou au contraire dans aucun des deux.
+Ã‰viter d'avoir `/api.php` dans l'endpoint **et** dans le resource path, ou au contraire dans aucun des deux.
 
 ## HTTP 206 sur Computer
 
-`206 Partial Content` est un code 2xx. Pour une API paginée, il peut constituer une réponse valide et ne doit pas être interprété automatiquement comme un échec.
+`206 Partial Content` est un code 2xx. Pour une API paginÃ©e, il peut constituer une rÃ©ponse valide et ne doit pas Ãªtre interprÃ©tÃ© automatiquement comme un Ã©chec.
 
 ## `Maximum execution time of 30 seconds exceeded`
 
 ### Cause probable
 
-Traitement volumétrique trop long dans une requête PHP, notamment en présence de nombreux lookups de référentiels.
+Traitement volumÃ©trique trop long dans une requÃªte PHP, notamment en prÃ©sence de nombreux lookups de rÃ©fÃ©rentiels.
 
 ### En 2.17.1
 
-- cache des référentiels résolus pendant le run ;
+- cache des rÃ©fÃ©rentiels rÃ©solus pendant le run ;
 - absence d'`update()` inutile ;
-- rafraîchissement du budget d'exécution aux frontières de page lorsque possible.
+- rafraÃ®chissement du budget d'exÃ©cution aux frontiÃ¨res de page lorsque possible.
 
-### Contrôles
+### ContrÃ´les
 
 - taille de page ;
 - nombre d'assets ;
 - temps moyen par page ;
-- requêtes répétitives ;
+- requÃªtes rÃ©pÃ©titives ;
 - configuration `max_execution_time` de l'environnement.
 
-## `asset_identity` ne correspond à aucun targetField
+## `asset_identity` ne correspond Ã  aucun targetField
 
-Ce message concernait une validation antérieure qui traitait `asset_identity` comme un champ physique. En 2.16.1+, il doit être reconnu comme une stratégie d'identité virtuelle.
+Ce message concernait une validation antÃ©rieure qui traitait `asset_identity` comme un champ physique. En 2.16.1+, il doit Ãªtre reconnu comme une stratÃ©gie d'identitÃ© virtuelle.
 
 ## Job : `0 processed, N failed`
 
-Contrôler d'abord :
+ContrÃ´ler d'abord :
 
 1. ressource distante ;
 2. authentification ;
-3. forme JSON retournée ;
+3. forme JSON retournÃ©e ;
 4. chemin de collection ;
 5. mappings ;
 6. type cible ;
 7. droits du profil GLPI.
 
-## Doublons après import
+## Doublons aprÃ¨s import
 
-Arrêter le job puis vérifier :
+ArrÃªter le job puis vÃ©rifier :
 
-- clé d'identité ;
+- clÃ© d'identitÃ© ;
 - serial / UUID / inventory number ;
 - ObjectLinks ;
 - origine multi-source ;
-- modification récente du `match_field` ;
+- modification rÃ©cente du `match_field` ;
 - normalisation des valeurs.
 
 ## HTTP 429 Zendesk
 
-Le moteur respecte `Retry-After`. Si les 429 deviennent permanents, réduire la fréquence / concurrence et vérifier les limites du tenant.
+Le moteur respecte `Retry-After`. Si les 429 deviennent permanents, rÃ©duire la frÃ©quence / concurrence et vÃ©rifier les limites du tenant.
 
 ## TLS / certificat
 
-Si l'appel échoue avec un certificat auto-signé ou une inspection TLS d'entreprise, corriger la chaîne de confiance du système. Ne pas désactiver globalement la vérification TLS comme solution permanente.
+Si l'appel Ã©choue avec un certificat auto-signÃ© ou une inspection TLS d'entreprise, corriger la chaÃ®ne de confiance du systÃ¨me. Ne pas dÃ©sactiver globalement la vÃ©rification TLS comme solution permanente.
