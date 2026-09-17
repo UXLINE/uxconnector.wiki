@@ -13,6 +13,8 @@ Cette page sert de checklist pour compléter progressivement le Wiki avec les é
 
 ## Captures déjà intégrées
 
+Ces captures sont intégrées directement dans les pages concernées avec des liens Markdown relatifs `images/...`.
+
 - [x] création OAuth Zendesk avec secret masqué ;
 - [x] Connection Zendesk ;
 - [x] champs OAuth2 Client Credentials.

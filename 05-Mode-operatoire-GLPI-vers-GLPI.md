@@ -53,7 +53,7 @@ images/glpi-hl/01-connection-glpi-hl.png
 Cette capture n'est pas encore disponible dans le package. Une fois ajoutée, utiliser la syntaxe suivante :
 
 ```text
-[[/images/glpi-hl/01-connection-glpi-hl.png|Connexion GLPI High-Level]]
+![Connexion GLPI High-Level](images/glpi-hl/01-connection-glpi-hl.png)
 ```
 
 ## Création des jobs

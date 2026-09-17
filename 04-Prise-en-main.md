@@ -16,6 +16,14 @@ Renseigner :
 - **Authentication method** : selon le connecteur ;
 - credential / configuration OAuth correspondante.
 
+Exemple d'une connexion Zendesk configurée dans UXConnector :
+
+![Exemple de connexion UXConnector](images/zendesk/02-uxconnector-zendesk-connection.png)
+
+Lorsque le connecteur utilise OAuth2 Client Credentials, renseigner les champs dédiés dans le bloc d'authentification :
+
+![Configuration OAuth2 Client Credentials](images/zendesk/03-uxconnector-oauth2-client-credentials.png)
+
 > [!WARNING]
 > Ne jamais mettre un secret directement dans l'URL, dans un nom de job, un commentaire, un fichier JSON ou un champ non prévu pour les credentials.
 
