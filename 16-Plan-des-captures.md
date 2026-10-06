@@ -50,6 +50,14 @@ Ces captures sont intégrées directement dans les pages concernées avec des li
 - [ ] `images/zendesk/06-comments-attachments.png` - commentaires et documents ;
 - [ ] `images/zendesk/07-itil-category.png` - catégorie hiérarchique reconstruite.
 
+### Jira
+
+- [ ] `images/jira/01-connection-jira.png` - connexion Jira ;
+- [ ] `images/jira/02-test-success.png` - test de connexion ;
+- [ ] `images/jira/03-project-job.png` - job Projects ;
+- [ ] `images/jira/04-project-imported.png` - projet créé dans GLPI ;
+- [ ] `images/jira/05-issue-imported.png` - issue créée comme ticket GLPI ;
+- [ ] `images/jira/06-execution-history.png` - historique du run.
 ### Troubleshooting
 
 - [ ] timeout PHP ;

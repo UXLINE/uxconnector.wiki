@@ -3,13 +3,16 @@
 ## Avant une nouvelle connexion
 
 - [ ] endpoint confirmé ;
+- [ ] HTTPS utilisé ;
+- [ ] validation TLS active ;
+- [ ] destination HTTP attendue ;
 - [ ] compte technique dédié ;
-- [ ] droits minimaux ;
+- [ ] droits minimaux / principe du moindre privilège ;
 - [ ] méthode OAuth / auth confirmée ;
-- [ ] secret stocké hors documentation ;
+- [ ] credential stocké dans le coffre ;
+- [ ] secret absent de la documentation, des jobs et des manifests ;
 - [ ] test path léger ;
 - [ ] test de connexion 2xx.
-
 ## Avant un nouveau job
 
 - [ ] objet cible identifié ;

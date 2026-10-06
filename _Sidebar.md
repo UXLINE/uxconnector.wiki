@@ -7,6 +7,7 @@
 - [04 - Prise en main](04-Prise-en-main)
 - [05 - Mode opératoire GLPI -> GLPI](05-Mode-operatoire-GLPI-vers-GLPI)
 - [06 - Mode opératoire Zendesk -> GLPI](06-Mode-operatoire-Zendesk-vers-GLPI)
+- [17 - Mode opératoire Jira -> GLPI](17-Mode-operatoire-Jira-vers-GLPI)
 - [07 - Garde-fous](07-Garde-fous-et-regles-d-utilisation)
 - [08 - ObjectLink et idempotence](08-ObjectLink-et-idempotence)
 - [09 - Sécurité](09-Securite)

@@ -1,6 +1,6 @@
 # UXConnector - Wiki d'utilisation et d'exploitation
 
-**Version de référence : 2.17.1**  
+**Version de référence : 2.18.3**
 **Auteur : Alexandre THEBAUD - HELPLINE by EVERIENCE**  
 **Compatibilité : GLPI >= 11.0.0 et < 12.0.0 - PHP >= 8.2**
 
@@ -29,11 +29,19 @@ flowchart LR
 ## Cas d'usage documentés
 
 - **GLPI 11 -> GLPI 11** : consolidation de parc via l'API High-Level ;
-- **Zendesk -> GLPI** : référentiels, catégories ITIL, tickets non clos, commentaires, pièces jointes et delta ;
+- **Zendesk -> GLPI** : référentiels, catégories ITIL, tickets, commentaires, pièces jointes et synchronisation incrémentielle ;
+- **Jira Cloud -> GLPI** : reprise de projets et d'issues sur les flux qualifiés ;
 - moteur générique de synchronisation entrant/sortant ;
 - webhooks et événements GLPI ;
 - fonctions Copilot / API Gateway en lecture lorsque configurées.
 
+> [!NOTE]
+> GLPI, Jira et Zendesk bénéficient des mécanismes de sécurité communs
+> d'UXConnector 2.18.3. La profondeur de qualification fonctionnelle
+> reste cependant propre à chaque connecteur.
+>
+> Zendesk est à ce jour le connecteur ayant fait l'objet de la campagne
+> de validation 2.18.3 la plus complète.
 ## À lire avant la première utilisation
 
 1. [Présentation](01-Presentation)
@@ -41,8 +49,10 @@ flowchart LR
 3. [Garde-fous et règles d'utilisation](07-Garde-fous-et-regles-d-utilisation)
 4. [ObjectLink et idempotence](08-ObjectLink-et-idempotence)
 5. [Sécurité](09-Securite)
-6. Puis le mode opératoire correspondant : [GLPI -> GLPI](05-Mode-operatoire-GLPI-vers-GLPI) ou [Zendesk -> GLPI](06-Mode-operatoire-Zendesk-vers-GLPI)
-
+6. Puis le mode opératoire correspondant :
+   - [GLPI -> GLPI](05-Mode-operatoire-GLPI-vers-GLPI)
+   - [Zendesk -> GLPI](06-Mode-operatoire-Zendesk-vers-GLPI)
+   - [Jira -> GLPI](17-Mode-operatoire-Jira-vers-GLPI)
 ## Niveaux d'alerte utilisés dans ce Wiki
 
 > [!NOTE]

@@ -1,5 +1,33 @@
 # 09 - Sécurité
 
+## Portée des contrôles de sécurité
+
+Les principaux contrôles de sécurité d'UXConnector sont implémentés dans le socle commun du moteur et ne sont pas propres à Zendesk.
+
+Ils s'appliquent notamment aux connecteurs GLPI, Jira et Zendesk lorsqu'ils utilisent les composants génériques concernés :
+
+- stockage protégé des credentials ;
+- non-réaffichage des secrets ;
+- communications HTTPS et validation TLS ;
+- contrôle des destinations HTTP ;
+- protections contre les usages de type SSRF ;
+- limitation des champs GLPI inscriptibles ;
+- contrôle des droits GLPI ;
+- stratégies dédiées pour les champs sensibles comme `entities_id`.
+
+La qualification fonctionnelle de chaque connecteur reste distincte de la sécurité du socle commun.
+
+## Niveau de qualification des principaux connecteurs
+
+| Connecteur | Validation fonctionnelle | Sécurité 2.18.3 |
+|---|---|---|
+| GLPI High-Level | Flux de parc testés et opérationnels | Socle commun UXConnector |
+| Jira Cloud | Projets et issues testés sur les flux qualifiés | Socle commun UXConnector + validation TLS |
+| Zendesk Support | Migration et delta largement qualifiés en 2.18.3 | Socle commun + OAuth Client Credentials qualifié |
+
+> [!NOTE]
+> L'utilisation du socle de sécurité commun ne signifie pas que toutes les fonctionnalités, configurations ou variantes de tenant d'un connecteur ont été recettées.
+
 ## Secrets
 
 UXConnector stocke les secrets via son mécanisme de coffre chiffré. Les écrans de configuration doivent permettre de conserver un credential existant sans le réafficher.

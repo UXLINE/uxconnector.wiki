@@ -4,6 +4,31 @@
 
 Migrer un périmètre Zendesk vers GLPI en conservant les référentiels utiles, les tickets non clos, les commentaires et les pièces jointes, puis poursuivre avec un delta incrémentiel.
 
+## Qualification UXConnector 2.18.3
+
+Zendesk est à ce jour le connecteur ayant bénéficié de la campagne de validation la plus complète sur UXConnector 2.18.3.
+
+Les contrôles réalisés couvrent notamment :
+
+- OAuth2 Client Credentials ;
+- stockage protégé du Client Secret ;
+- contrôles de sécurité du moteur commun UXConnector ;
+- reprise initiale ;
+- synchronisation incrémentielle ;
+- ObjectLink et idempotence ;
+- commentaires et pièces jointes sur les scénarios qualifiés ;
+- gestion des réponses HTTP `429` et de `Retry-After` ;
+- tests de volumétrie.
+
+Un test synthétique de **20 000 tickets** a notamment été exécuté avec le résultat suivant :
+
+```text
+Processed : 20000
+Failed    : 0
+```
+
+> [!IMPORTANT]
+> Cette qualification concerne les scénarios effectivement testés. Elle ne garantit pas automatiquement la compatibilité avec toutes les personnalisations, extensions ou variantes de configuration d'un tenant Zendesk.
 ## 1. Préparer OAuth côté Zendesk
 
 Créer un client OAuth dans le centre d'administration Zendesk avec le scope minimal nécessaire à la lecture.

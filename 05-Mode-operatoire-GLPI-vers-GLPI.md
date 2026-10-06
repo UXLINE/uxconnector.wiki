@@ -4,7 +4,13 @@
 
 Consolider le parc d'un GLPI 11 source dans un GLPI 11 cible via l'API High-Level.
 
-Le connecteur 2.17.1 fournit six jobs standards :
+> [!NOTE]
+> Le connecteur GLPI High-Level a été validé fonctionnellement sur les flux
+> de consolidation de parc. En UXConnector 2.18.3, il bénéficie également
+> des mécanismes de sécurité communs du moteur UXConnector.
+> Une recette reste obligatoire sur chaque environnement source et cible.
+
+Le connecteur 2.18.3 fournit six jobs standards :
 
 | Ordre | Job | Ressource |
 |---:|---|---|
@@ -58,7 +64,7 @@ Cette capture n'est pas encore disponible dans le package. Une fois ajoutée, ut
 
 ## Création des jobs
 
-Instancier les six jobs depuis le catalogue. En 2.17.1, les chemins attendus commencent par `/api.php/Assets/...`.
+Instancier les six jobs depuis le catalogue. En 2.18.3, les chemins attendus commencent par `/api.php/Assets/...`.
 
 Exemple Ordinateurs :
 
@@ -120,7 +126,7 @@ Ensuite rejouer le job. Le nombre d'assets ne doit pas augmenter si la source n'
 
 ## Volumétrie
 
-La taille de page standard est de 100. En 2.17.1, les référentiels résolus sont mis en cache pendant le run et les `update()` inutiles sont évités.
+La taille de page standard est de 100. Depuis 2.17.1, les référentiels résolus sont mis en cache pendant le run et les `update()` inutiles sont évités.
 
 Si un import massif rencontre un timeout, voir [Résolution des incidents](11-Resolution-des-incidents).
 

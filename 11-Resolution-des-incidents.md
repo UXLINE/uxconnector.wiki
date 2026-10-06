@@ -29,7 +29,7 @@ Resource path : /api.php/Assets/Computer?start=0&limit=100
 
 Traitement volumétrique trop long dans une requête PHP, notamment en présence de nombreux lookups de référentiels.
 
-### En 2.17.1
+### Depuis 2.17.1
 
 - cache des référentiels résolus pendant le run ;
 - absence d'`update()` inutile ;
@@ -76,4 +76,10 @@ Le moteur respecte `Retry-After`. Si les 429 deviennent permanents, réduire la 
 
 ## TLS / certificat
 
-Si l'appel échoue avec un certificat auto-signé ou une inspection TLS d'entreprise, corriger la chaîne de confiance du système. Ne pas désactiver globalement la vérification TLS comme solution permanente.
+Si l'appel échoue avec un certificat auto-signé ou une inspection TLS d'entreprise, corriger la chaîne de confiance du système.
+
+Ce principe s'applique notamment aux connexions Jira et, plus généralement, à tous les connecteurs HTTPS.
+
+Lorsque l'entreprise utilise une autorité de certification intermédiaire ou une inspection TLS, intégrer la CA nécessaire dans la chaîne de confiance du système.
+
+Ne pas désactiver globalement la vérification TLS comme solution permanente.
