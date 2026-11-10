@@ -8,9 +8,9 @@ Un système source possède ses propres IDs. GLPI possède les siens. `ObjectLin
 Connection : GLPI PARC 1
 Source type : Computer
 Source ID : 1234
-            v
+            ↓
 ObjectLink
-            v
+            ↓
 GLPI cible : Computer ID 987
 ```
 

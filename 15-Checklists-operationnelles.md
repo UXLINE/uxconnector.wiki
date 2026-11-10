@@ -3,16 +3,13 @@
 ## Avant une nouvelle connexion
 
 - [ ] endpoint confirmé ;
-- [ ] HTTPS utilisé ;
-- [ ] validation TLS active ;
-- [ ] destination HTTP attendue ;
 - [ ] compte technique dédié ;
-- [ ] droits minimaux / principe du moindre privilège ;
+- [ ] droits minimaux ;
 - [ ] méthode OAuth / auth confirmée ;
-- [ ] credential stocké dans le coffre ;
-- [ ] secret absent de la documentation, des jobs et des manifests ;
+- [ ] secret stocké hors documentation ;
 - [ ] test path léger ;
 - [ ] test de connexion 2xx.
+
 ## Avant un nouveau job
 
 - [ ] objet cible identifié ;
@@ -60,3 +57,14 @@
 - [ ] règles d'inventaire cible préparées ;
 - [ ] plan de redirection des agents ;
 - [ ] test anti-doublon après premier inventaire Cloud.
+
+## Recette locale de la RC2 sur GLPI 11.0.12
+
+- [ ] Vérifier le SHA-256 et installer ou mettre à jour le plugin sur un environnement de recette.
+- [ ] Vider le cache GLPI et vérifier l’affichage de l’onglet UXConnector dans les profils.
+- [ ] Avec un profil en lecture seule, vérifier l’affichage des droits et le refus de la modification.
+- [ ] Avec un profil administrateur, modifier un droit et vérifier sa persistance après rechargement.
+- [ ] Vérifier qu’un profil disposant uniquement du droit de création de connexion peut créer, mais ne peut pas modifier une connexion existante.
+- [ ] Tester la mise en file et l’enchaînement de deux jobs de faible volume. Vérifier le refus d’un double lancement du même job.
+- [ ] Tester l’arrêt, la reprise et l’annulation. Vérifier qu’une exécution annulée reste visible dans l’historique sans action de reprise.
+- [ ] Ouvrir un détail avec avertissements ou échecs, exporter le CSV et tester le rejeu des éléments éligibles.

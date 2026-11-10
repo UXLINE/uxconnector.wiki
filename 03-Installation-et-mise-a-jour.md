@@ -10,18 +10,19 @@
 
 ## Installation
 
-Le package doit contenir un seul répertoire racine :
+Télécharger [l’archive de la RC2](https://github.com/UXLINE/uxconnector/releases/download/v2.18.38-rc.2/uxconnector-2.18.38-rc.2.tar.gz) et vérifier son SHA-256 dans le [processus de release](13-Processus-de-release). Pour la recette locale de cette candidate, utiliser GLPI 11.0.12.
+
+Après extraction du fichier `.tar.gz`, l’archive contient un seul répertoire racine :
 
 ```text
 uxconnector/
-|-- setup.php
-|-- hook.php
-|-- src/
-|-- front/
-|-- resources/
-|-- templates/
-|-- sql/
-\-- vendor/
+├── setup.php
+├── hook.php
+├── src/
+├── front/
+├── resources/
+├── templates/
+└── sql/
 ```
 
 Copier ce dossier dans :
@@ -35,11 +36,11 @@ Puis dans GLPI : **Configuration > Plugins > UXConnector > Installer > Activer**
 ## Mise à jour
 
 1. sauvegarder la base GLPI ;
-2. sauvegarder le dossier actuel du plugin ;
+2. attendre la fin des exécutions en cours et suspendre les déclenchements du plugin, puis sauvegarder son dossier actuel ;
 3. remplacer le dossier `plugins/uxconnector` par le contenu de la nouvelle release ;
 4. **ne pas désinstaller le plugin** ;
 5. dans GLPI, cliquer sur **Mettre à jour** si proposé ;
-6. vider le cache si nécessaire ;
+6. vider le cache GLPI pour charger les nouveaux modèles Twig ;
 7. tester une connexion existante ;
 8. lancer un job de faible volume avant une exécution massive.
 
@@ -59,7 +60,7 @@ Contrôler au minimum :
 - version affichée ;
 - présence des connexions ;
 - présence des jobs ;
-- accès aux secrets existants ;
+- utilisation des credentials existants lors d’un test de connexion ;
 - test d'une connexion ;
-- historique d'exécution ;
+- historique d’exécution et droits de lecture ou de modification sur les profils ;
 - absence de duplication sur un job rejoué.

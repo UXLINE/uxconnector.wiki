@@ -13,17 +13,18 @@ Cette page sert de checklist pour compléter progressivement le Wiki avec les é
 
 ## Captures déjà intégrées
 
-Ces captures sont intégrées directement dans les pages concernées avec des liens Markdown relatifs `images/...`.
-
 - [x] création OAuth Zendesk avec secret masqué ;
 - [x] Connection Zendesk ;
-- [x] champs OAuth2 Client Credentials.
+- [x] champs OAuth2 Client Credentials ;
+- [x] [liste des connexions, formulaire de modification et gestion des interactions](04-Prise-en-main) ;
+- [x] [catalogue des connecteurs](14-Catalogue-des-connecteurs) ;
+- [x] [liste des jobs](04-Prise-en-main) ;
+- [x] [historique, accès aux avertissements et détail de rejeu](10-Exploitation-et-supervision).
 
 ## Captures à fournir
 
 ### Connexions
 
-- [ ] `images/connections/01-list-connections.png` - liste des connexions ;
 - [ ] `images/connections/02-create-connection.png` - création d'une connexion ;
 - [ ] `images/connections/03-test-success.png` - résultat d'un test réussi.
 
@@ -41,7 +42,7 @@ Ces captures sont intégrées directement dans les pages concernées avec des li
 - [ ] `images/jobs/01-create-job.png` ;
 - [ ] `images/jobs/02-field-mappings.png` ;
 - [ ] `images/jobs/03-pagination.png` ;
-- [ ] `images/jobs/04-history.png`.
+- [ ] onglet des droits UXConnector en lecture et en modification.
 
 ### Zendesk
 
@@ -50,14 +51,6 @@ Ces captures sont intégrées directement dans les pages concernées avec des li
 - [ ] `images/zendesk/06-comments-attachments.png` - commentaires et documents ;
 - [ ] `images/zendesk/07-itil-category.png` - catégorie hiérarchique reconstruite.
 
-### Jira
-
-- [ ] `images/jira/01-connection-jira.png` - connexion Jira ;
-- [ ] `images/jira/02-test-success.png` - test de connexion ;
-- [ ] `images/jira/03-project-job.png` - job Projects ;
-- [ ] `images/jira/04-project-imported.png` - projet créé dans GLPI ;
-- [ ] `images/jira/05-issue-imported.png` - issue créée comme ticket GLPI ;
-- [ ] `images/jira/06-execution-history.png` - historique du run.
 ### Troubleshooting
 
 - [ ] timeout PHP ;

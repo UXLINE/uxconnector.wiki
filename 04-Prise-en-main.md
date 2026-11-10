@@ -6,11 +6,11 @@ Cette page décrit le parcours commun à tous les connecteurs.
 
 ## 1. Créer une Connection
 
+![Formulaire de modification d’une connexion Zendesk](images/connections/06-modifier-connexion.png)
+
+Sur une connexion existante, le champ **New credential** reste vide. Laisse-le vide pour conserver le credential enregistré. Après modification de l’endpoint, de la méthode d’authentification, de la ressource de test ou du credential, refais le test avant activation.
+
 Depuis le menu UXConnector, créer une nouvelle connexion puis choisir le type de connecteur.
-
-![Liste des connexions UXConnector](images/connections/01-list-connections.png)
-
-![Création d'une nouvelle connexion](images/connections/02-create-connection.png)
 
 Renseigner :
 
@@ -19,14 +19,6 @@ Renseigner :
 - **Test path** : ressource légère et authentifiée ;
 - **Authentication method** : selon le connecteur ;
 - credential / configuration OAuth correspondante.
-
-Exemple d'une connexion Zendesk configurée dans UXConnector :
-
-![Exemple de connexion UXConnector](images/zendesk/02-uxconnector-zendesk-connection.png)
-
-Lorsque le connecteur utilise OAuth2 Client Credentials, renseigner les champs dédiés dans le bloc d'authentification :
-
-![Configuration OAuth2 Client Credentials](images/zendesk/03-uxconnector-oauth2-client-credentials.png)
 
 > [!WARNING]
 > Ne jamais mettre un secret directement dans l'URL, dans un nom de job, un commentaire, un fichier JSON ou un champ non prévu pour les credentials.
@@ -39,17 +31,15 @@ Ne pas continuer si le test échoue.
 
 ## 3. Instancier un Job
 
+Sur la fiche de la connexion, la section **Interactions** présente les modèles associés. Choisis l’entité cible et les paramètres du flux avant de cliquer sur **Create interaction**.
+
+![Fiche de connexion et modèles d’interactions associés](images/connections/07-gerer-interactions.png)
+
 Utiliser le catalogue du connecteur lorsque le job existe déjà. Cela évite de ressaisir manuellement le chemin de ressource, la pagination et les mappings standards.
 
-![Catalogue de templates de connecteurs](images/connections/03-connector-catalog-template.png)
-
-![Connexion AI Agent Copilot](images/connections/04-ai-agent-copilot.png)
-
-![Création d'un job de synchronisation](images/jobs/01-create-job.png)
-
-![Configuration des mappings du job](images/jobs/02-field-mappings.png)
-
 ## 4. Contrôler le Job avant activation
+
+![Liste des jobs de synchronisation avec leur statut, leur cible et le bouton History](images/jobs/04-liste-jobs.png)
 
 Vérifier :
 

@@ -1,33 +1,5 @@
 # 09 - Sécurité
 
-## Portée des contrôles de sécurité
-
-Les principaux contrôles de sécurité d'UXConnector sont implémentés dans le socle commun du moteur et ne sont pas propres à Zendesk.
-
-Ils s'appliquent notamment aux connecteurs GLPI, Jira et Zendesk lorsqu'ils utilisent les composants génériques concernés :
-
-- stockage protégé des credentials ;
-- non-réaffichage des secrets ;
-- communications HTTPS et validation TLS ;
-- contrôle des destinations HTTP ;
-- protections contre les usages de type SSRF ;
-- limitation des champs GLPI inscriptibles ;
-- contrôle des droits GLPI ;
-- stratégies dédiées pour les champs sensibles comme `entities_id`.
-
-La qualification fonctionnelle de chaque connecteur reste distincte de la sécurité du socle commun.
-
-## Niveau de qualification des principaux connecteurs
-
-| Connecteur | Validation fonctionnelle | Sécurité 2.18.3 |
-|---|---|---|
-| GLPI High-Level | Flux de parc testés et opérationnels | Socle commun UXConnector |
-| Jira Cloud | Projets et issues testés sur les flux qualifiés | Socle commun UXConnector + validation TLS |
-| Zendesk Support | Migration et delta largement qualifiés en 2.18.3 | Socle commun + OAuth Client Credentials qualifié |
-
-> [!NOTE]
-> L'utilisation du socle de sécurité commun ne signifie pas que toutes les fonctionnalités, configurations ou variantes de tenant d'un connecteur ont été recettées.
-
 ## Secrets
 
 UXConnector stocke les secrets via son mécanisme de coffre chiffré. Les écrans de configuration doivent permettre de conserver un credential existant sans le réafficher.
@@ -68,6 +40,10 @@ X-UXConnector-Webhook-Key: <clé>
 à une clé passée dans l'URL afin de limiter l'exposition dans les logs d'accès.
 
 ## Principe du moindre privilège
+
+Dans **Administration > Profils**, l’onglet UXConnector distingue les droits des connexions et ceux des jobs. La RC2 affiche la matrice native des droits GLPI dans un formulaire Twig. Le droit de lecture du profil permet de consulter l’onglet. La modification exige le droit de mise à jour du profil.
+
+Le formulaire de connexion contrôle séparément les droits de création et de modification. Les actions **Stop**, **Resume** et **Cancel** exigent le droit de mise à jour des jobs et une requête POST avec jeton CSRF dans GLPI 11. Le téléchargement CSV des échecs neutralise les préfixes que les tableurs peuvent interpréter comme des formules.
 
 Créer des comptes techniques dédiés avec les droits strictement requis. Pour un flux de lecture de parc, ne pas utiliser un compte administrateur global si un profil lecture suffit.
 

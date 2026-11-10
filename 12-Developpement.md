@@ -4,10 +4,10 @@
 
 ```text
 src/
-|-- Application/
-|-- Domain/
-|-- Infrastructure/
-\-- Presentation/
+├── Application/
+├── Domain/
+├── Infrastructure/
+└── Presentation/
 ```
 
 Le plugin suit une approche Clean Architecture / DDD : le domaine ne doit pas dépendre des détails d'infrastructure ou d'un éditeur externe.

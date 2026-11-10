@@ -1,3 +1,3 @@
 ---
-UXConnector - Documentation privée - Alexandre THEBAUD - HELPLINE by EVERIENCE  
-Version de référence du Wiki : 2.18.3
+UXConnector - Wiki d’utilisation et d’exploitation - Alexandre THEBAUD - HELPLINE by EVERIENCE  
+Version documentée : 2.18.38 RC2

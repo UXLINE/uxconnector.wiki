@@ -5,7 +5,7 @@ Cette page doit être lue avant toute exécution massive.
 ## Règle 1 - Toujours tester la connexion avant un job
 
 ```text
-Connection -> Authentication -> Test -> Job -> Test limité -> Import complet
+Connection → Authentication → Test → Job → Test limité → Import complet
 ```
 
 ## Règle 2 - Toujours démarrer petit

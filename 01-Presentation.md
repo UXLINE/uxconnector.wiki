@@ -8,16 +8,16 @@ UXConnector permet de déclarer une connexion à un système tiers une seule foi
 
 ```text
 ConnectorTemplate
-        v
+        ↓
 Connection / AuthConfig
 endpoint + auth + secret protégé
-        v
+        ↓
 SyncJob / Interaction
 polling / webhook / événement GLPI
-        v
+        ↓
 ObjectLink
-équivalence objet externe <-> objet GLPI
-        v
+équivalence objet externe ↔ objet GLPI
+        ↓
 SyncExecution
 historique et résultat du run
 ```
@@ -27,7 +27,7 @@ Une **Connection** porte le point d'accès et l'authentification. Un **Job** por
 ## Ce que fait UXConnector
 
 - appels HTTP authentifiés ;
-- mappings déclaratifs source -> cible ;
+- mappings déclaratifs source → cible ;
 - transformations simples de valeurs ;
 - pagination `offset`, `count_offset`, `cursor`, `next_link` ;
 - checkpoints persistants sur les flux incrémentiels ;
@@ -36,22 +36,6 @@ Une **Connection** porte le point d'accès et l'authentification. Un **Job** por
 - historique des exécutions ;
 - enrichissements spécialisés pour certains connecteurs.
 
-## Sécurité transversale
-
-Les principaux mécanismes de sécurité sont portés par le moteur générique UXConnector et ne sont pas propres à un connecteur particulier.
-
-Ils comprennent notamment :
-
-- le stockage protégé des credentials ;
-- la validation TLS des communications HTTPS ;
-- le contrôle des destinations HTTP ;
-- les protections contre les usages de type SSRF ;
-- les politiques limitant les champs GLPI inscriptibles ;
-- les contrôles de droits.
-
-Les connecteurs GLPI, Jira et Zendesk bénéficient de ces mécanismes lorsqu'ils utilisent les composants génériques concernés.
-
-Le niveau de sécurité du socle commun ne doit toutefois pas être confondu avec le niveau de qualification fonctionnelle de chaque connecteur.
 ## Ce qu'UXConnector ne doit pas devenir
 
 UXConnector n'a pas vocation à remplacer les mécanismes natifs GLPI lorsqu'ils sont plus pertinents. Par exemple, dans une migration de parc vers un futur GLPI Cloud, UXConnector peut constituer le **socle initial** ; une fois les agents GLPI redirigés, GLPI Inventory reprend la maintenance des données techniques vivantes et des relations matérielles détectables.

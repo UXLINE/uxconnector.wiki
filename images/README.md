@@ -1,11 +1,13 @@
 # Images du Wiki
 
-Les captures sont stockees dans ce dossier et ses sous-dossiers.
+Les captures de ce dossier sont destinées à la documentation UXConnector.
 
-Dans une page du Wiki GitHub, utiliser la syntaxe Wiki suivante pour garantir l'affichage depuis le depot `*.wiki.git` :
+## Sécurité
 
-```text
-[[/images/zendesk/01-zendesk-oauth-secret-redacted.png|Client OAuth Zendesk - secret masque]]
-```
+Avant tout commit :
 
-Ne pas utiliser un chemin Markdown relatif du type `![...](images/...)` dans les pages du Wiki.
+- masquer les `client_secret`, tokens, mots de passe et clés API ;
+- éviter les noms, emails ou URLs clients lorsque non nécessaires ;
+- ne jamais committer une capture contenant un secret, même dans un dépôt privé.
+
+Voir `16-Plan-des-captures.md` pour la liste et la convention de nommage.

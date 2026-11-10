@@ -18,18 +18,6 @@ flowchart TB
     SJ --> EX[SyncExecution]
 ```
 
-## Composants transverses de sécurité
-
-Le moteur commun applique plusieurs contrôles indépendamment du connecteur utilisé :
-
-- stockage protégé des credentials ;
-- validation TLS via le moteur HTTP ;
-- contrôle des destinations distantes ;
-- protections contre les usages de type SSRF ;
-- limitation des champs GLPI inscriptibles via `TargetFieldPolicy` ;
-- contrôle des droits GLPI avant écriture.
-
-Ces mécanismes bénéficient notamment aux connecteurs GLPI, Jira et Zendesk.
 ## Principe de séparation
 
 Le runtime générique ne doit pas connaître en dur Zendesk, Jira ou un tenant particulier. Les éléments spécifiques sont placés dans :

@@ -1,106 +1,41 @@
 # 13 - Processus de release
 
-## Principe
+## Candidate pour revue TECLIB
 
-Une release doit être reproductible et correspondre à un commit / tag identifié.
+| Élément | Valeur |
+|---|---|
+| Version déclarée dans GLPI | `2.18.38` |
+| Branche de revue | `release/2.18.38-rc.2` |
+| Tag et préversion | [v2.18.38-rc.2](https://github.com/UXLINE/uxconnector/releases/tag/v2.18.38-rc.2) |
+| Archive à installer | [uxconnector-2.18.38-rc.2.tar.gz](https://github.com/UXLINE/uxconnector/releases/download/v2.18.38-rc.2/uxconnector-2.18.38-rc.2.tar.gz) |
+| SHA-256 de cette archive | `a6f2e7318672df7e8f7b86b244dd47007aebf6891b60d6c33b995c251a45453f` |
+| Descripteur de distribution | `uxconnector-2.18.38-rc.2.xml` |
+| Compatibilité déclarée | GLPI `>=11.0.0 <12.0.0` |
 
-## Dépôt source vs package GLPI
+La RC2 est une candidate pour examen. La décision de mise à disposition sur une instance GLPI Cloud relève de TECLIB.
 
-Le dépôt conserve le code, les tests et la documentation développeur. Le ZIP de distribution doit être plus minimal et contenir uniquement ce qui est nécessaire à l'installation et à l'exploitation du plugin.
+## Vérifier et publier un package
 
-## Avant le tag
-
-- version cohérente dans `VERSION` et `setup.php` ;
-- README à jour ;
-- auteur / métadonnées cohérents ;
-- aucun secret ;
-- tests / analyse effectués autant que l'environnement le permet ;
-- working tree propre.
-
-## Contrôles techniques avant publication
-
-Contrôler l'état du dépôt :
-
-```powershell
-git status
-git diff
-```
-
-Vérifier la version :
-
-```powershell
-Get-Content .\VERSION
-Select-String -Path .\setup.php -Pattern "X.Y.Z"
-```
-
-Rechercher les secrets potentiels :
-
-```powershell
-git grep -niE "client_secret|access_token|refresh_token|password"
-```
-
-Les noms de champs peuvent être légitimes. En revanche, aucune vraie valeur de secret, token ou mot de passe ne doit être versionnée.
-
-Exécuter les tests disponibles dans l'environnement de release. Tout test qui ne peut pas être exécuté doit être identifié et documenté.
-
-## Build du package
-
-Construire depuis les fichiers trackés puis ajouter `vendor/` généré à partir du `composer.lock`.
-
-Le ZIP doit contenir :
-
-```text
-uxconnector/setup.php
-uxconnector/VERSION
-uxconnector/vendor/autoload.php
-```
-
-et ne doit pas contenir le dépôt `.git` ni des fichiers de credentials locaux.
-
-## SHA-256
+1. Vérifier la cohérence de `VERSION` et `setup.php`, le commit ciblé et les notes de release.
+2. Construire l’archive de distribution avec un seul dossier racine `uxconnector/`. Vérifier la présence de `setup.php`, `hook.php` et `VERSION`, puis contrôler l’absence de secrets, de métadonnées Git et de fichiers temporaires.
+3. Pour la revue TECLIB, joindre le fichier `.tar.gz` testé à la préversion GitHub et consigner son SHA-256.
+4. Si une candidate publiée doit être corrigée, publier un nouveau commit et utiliser un nouveau tag de candidate.
 
 Sous PowerShell :
 
 ```powershell
-Get-FileHash .\uxconnector-X.Y.Z.zip -Algorithm SHA256
+Get-FileHash .\uxconnector-2.18.38-rc.2.tar.gz -Algorithm SHA256
 ```
 
-Conserver le hash dans la Release.
+## Transmettre le descripteur à TECLIB
 
-## Tag
+1. Publier `uxconnector-2.18.38-rc.2.xml` à la racine de la branche RC2.
+2. Vérifier que sa balise `<download>` contient l’URL HTTPS directe de l’archive RC2. La balise `<num>` contient `2.18.38`.
+3. Ouvrir le fichier XML dans GitHub et copier son URL via **Raw**. Vérifier que l’URL affiche le XML brut et que le téléchargement de l’archive fonctionne sans session GitHub, pour ce mode de partage public.
+4. Dans le ticket, transmettre l’URL brute du XML et identifier l’instance cible. Demander la revue de la candidate avant sa mise à disposition. En cas d’hébergement privé, convenir du mécanisme d’accès avec TECLIB et transmettre les éléments d’authentification par le canal convenu.
 
-Commande générique :
+## Contrôles et points ouverts
 
-```powershell
-git tag -a vX.Y.Z -m "UXConnector X.Y.Z - description de la release"
-git push origin vX.Y.Z
-```
+Sur le contenu de la RC2, PHPCS PSR-12 a remonté zéro erreur et zéro avertissement. Les 19 modèles Twig ont compilé et le préflight a passé. La [recette locale](15-Checklists-operationnelles) couvre les vérifications à effectuer dans GLPI 11.0.12.
 
-Exemple utilisé pour la release 2.18.3 :
-
-```powershell
-git tag -a v2.18.3 -m "UXConnector 2.18.3 - Security hardening and Zendesk import stabilization"
-git push origin v2.18.3
-```
-
-> [!IMPORTANT]
-> Ne jamais déplacer ou recréer silencieusement un tag déjà publié. Une correction après publication doit donner lieu à un nouveau commit et, si nécessaire, une nouvelle version.
-
-## Publication de la GitHub Release
-
-Après création et publication du tag :
-
-1. ouvrir le dépôt UXConnector sur GitHub ;
-2. ouvrir **Releases** ;
-3. créer ou éditer la release correspondant au tag `vX.Y.Z` ;
-4. joindre l'archive ZIP du plugin ;
-5. publier le SHA-256 de l'archive ;
-6. ajouter un résumé des modifications ;
-7. vérifier que le ZIP correspond exactement au tag publié.
-
-> [!IMPORTANT]
-> Une release publiée doit rester reproductible. Ne pas remplacer silencieusement le contenu d'un tag déjà publié.
-
-## Distribution privée
-
-Pour une distribution contrôlée via GLPI Network, transmettre à l'éditeur le package, la version, le SHA-256 et les instances autorisées. Le mécanisme exact de `download_url` / catalogue privé doit être validé avec Teclib pour le circuit retenu.
+Le contrôle des appels SQL directs relève dix appels de création de tables à l’installation et deux appels de verrouillage en fonctionnement. Leur acceptation pour la distribution Cloud reste à confirmer avec TECLIB.

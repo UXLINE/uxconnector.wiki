@@ -1,6 +1,6 @@
 # UXConnector - Wiki d'utilisation et d'exploitation
 
-**Version de référence : 2.18.3**
+**Version documentée : [2.18.38 RC2](https://github.com/UXLINE/uxconnector/releases/tag/v2.18.38-rc.2), préversion pour revue TECLIB**  
 **Auteur : Alexandre THEBAUD - HELPLINE by EVERIENCE**  
 **Compatibilité : GLPI >= 11.0.0 et < 12.0.0 - PHP >= 8.2**
 
@@ -10,6 +10,12 @@ Ce Wiki est volontairement orienté **exploitation** : il explique non seulement
 
 > [!IMPORTANT]
 > UXConnector peut créer ou mettre à jour un grand nombre d'objets GLPI. Une connexion fonctionnelle ne signifie pas qu'un job est sûr à exécuter en masse. Toujours valider le périmètre, les mappings, la stratégie d'identité et un test limité avant un import complet.
+
+L’écran **Connections** permet de créer une connexion, d’ouvrir le catalogue et d’accéder aux interactions.
+
+![Écran Connections avec les statuts et les actions disponibles](images/connections/04-liste-connexions.png)
+
+Pour obtenir l’archive, vérifier son empreinte ou préparer la soumission à TECLIB, voir le [processus de release](13-Processus-de-release).
 
 ## Parcours recommandé
 
@@ -28,20 +34,12 @@ flowchart LR
 
 ## Cas d'usage documentés
 
-- **GLPI 11 -> GLPI 11** : consolidation de parc via l'API High-Level ;
-- **Zendesk -> GLPI** : référentiels, catégories ITIL, tickets, commentaires, pièces jointes et synchronisation incrémentielle ;
-- **Jira Cloud -> GLPI** : reprise de projets et d'issues sur les flux qualifiés ;
+- **GLPI 11 → GLPI 11** : consolidation de parc via l'API High-Level ;
+- **Zendesk → GLPI** : référentiels, catégories ITIL, tickets non clos, commentaires, pièces jointes et delta ;
 - moteur générique de synchronisation entrant/sortant ;
 - webhooks et événements GLPI ;
 - fonctions Copilot / API Gateway en lecture lorsque configurées.
 
-> [!NOTE]
-> GLPI, Jira et Zendesk bénéficient des mécanismes de sécurité communs
-> d'UXConnector 2.18.3. La profondeur de qualification fonctionnelle
-> reste cependant propre à chaque connecteur.
->
-> Zendesk est à ce jour le connecteur ayant fait l'objet de la campagne
-> de validation 2.18.3 la plus complète.
 ## À lire avant la première utilisation
 
 1. [Présentation](01-Presentation)
@@ -49,10 +47,8 @@ flowchart LR
 3. [Garde-fous et règles d'utilisation](07-Garde-fous-et-regles-d-utilisation)
 4. [ObjectLink et idempotence](08-ObjectLink-et-idempotence)
 5. [Sécurité](09-Securite)
-6. Puis le mode opératoire correspondant :
-   - [GLPI -> GLPI](05-Mode-operatoire-GLPI-vers-GLPI)
-   - [Zendesk -> GLPI](06-Mode-operatoire-Zendesk-vers-GLPI)
-   - [Jira -> GLPI](17-Mode-operatoire-Jira-vers-GLPI)
+6. Puis le mode opératoire correspondant : [GLPI → GLPI](05-Mode-operatoire-GLPI-vers-GLPI) ou [Zendesk → GLPI](06-Mode-operatoire-Zendesk-vers-GLPI)
+
 ## Niveaux d'alerte utilisés dans ce Wiki
 
 > [!NOTE]
