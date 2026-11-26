@@ -1,6 +1,5 @@
 # UXConnector - Wiki d'utilisation et d'exploitation
 
-**Version de référence des pages historiques : [2.18.38 RC2](https://github.com/UXLINE/uxconnector/releases/tag/v2.18.38-rc.2), préversion pour revue TECLIB**\
 **Auteur : Alexandre THEBAUD - HELPLINE by EVERIENCE**  
 **Compatibilité : GLPI >= 11.0.0 et < 12.0.0 - PHP >= 8.2**
 
