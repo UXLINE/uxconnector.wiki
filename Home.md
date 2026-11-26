@@ -1,6 +1,6 @@
 # UXConnector - Wiki d'utilisation et d'exploitation
 
-**Version documentée : [2.18.38 RC2](https://github.com/UXLINE/uxconnector/releases/tag/v2.18.38-rc.2), préversion pour revue TECLIB**\
+**Version de référence des pages historiques : [2.18.38 RC2](https://github.com/UXLINE/uxconnector/releases/tag/v2.18.38-rc.2), préversion pour revue TECLIB**\
 **Auteur : Alexandre THEBAUD - HELPLINE by EVERIENCE**  
 **Compatibilité : GLPI >= 11.0.0 et < 12.0.0 - PHP >= 8.2**
 
@@ -16,6 +16,11 @@ L’écran **Connections** permet de créer une connexion, d’ouvrir le catalog
 ![Écran Connections avec les statuts et les actions disponibles](images/connections/04-liste-connexions.png)
 
 Pour obtenir l’archive, vérifier son empreinte ou préparer la soumission à TECLIB, voir le [processus de release](13-Processus-de-release).
+
+## Guides pratiques pour UXConnector 2.18.39
+
+- [Créer une connexion et sa première interaction](04-Prise-en-main) pour configurer et tester une connexion, construire un flux et contrôler son premier passage dans GLPI.
+- [Piloter une exécution et rejouer les erreurs](10-Exploitation-et-supervision) pour lire l’historique, suspendre un job, arrêter et reprendre un passage, corriger les erreurs et choisir le bon rejeu.
 
 ## Parcours recommandé
 
